@@ -6,4 +6,4 @@
 
 1. [Первые шаги](./README_first_steps.md)
 
-2. [Настройка Google App]
+2. [Где взять Authorized redirect URIs для Google App](./README_get_redirect_for_Google.md)
