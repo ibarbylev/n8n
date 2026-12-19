@@ -10,18 +10,33 @@ services:
       GENERIC_TIMEZONE: Europe/Sofia
       N8N_SECURE_COOKIE: "false"
       N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
-      N8N_ENCRYPTION_KEY: "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
 
       # --- Важно для Google OAuth ---
       N8N_HOST: localhost
       N8N_PORT: 5678
       N8N_PROTOCOL: http
       WEBHOOK_URL: http://localhost:5678/
-      # альтернатива / дополнение:
-      # N8N_EDITOR_BASE_URL: http://localhost:5678/
+ 
+      # Только для вебхуков (Telegram и др.)
+      N8N_WEBHOOK_URL: https://${NGROK_DOMAIN}/
+      N8N_PROXY_HOPS: 1  
+      
     volumes:
       - n8n_data:/home/node/.n8n
 
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok  
+    restart: unless-stopped
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    command: http --url=${NGROK_DOMAIN} n8n:5678
+    depends_on:
+      - n8n
+    ports:
+      - "4040:4040"   # опционально, инспектор ngrok
+      
   qdrant:
     image: qdrant/qdrant:latest
     container_name: qdrant
