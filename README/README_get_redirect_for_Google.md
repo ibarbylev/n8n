@@ -6,4 +6,4 @@
 В поле `OAuth Redirect URL` появится адрес, который надо скопировать и вставить в настройках [Google Cloud](https://console.cloud.google.com/ ).
 
 
-[← Назад](./README.md)
+[← Назад](../README.md)
